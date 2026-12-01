@@ -27,6 +27,15 @@ const steps = [
   { icon: Play, title: "Automated", detail: "Execution" },
   { icon: BarChart3, title: "Reporting &", detail: "Insights" },
 ];
+
+const toolkits = [
+  { name: "AI & Agentic Development", tools: ["Claude", "GitHub Copilot", "Cursor", "MCP", "LangGraph", "LangSmith"] },
+  { name: "QA & Test Automation", tools: ["Playwright", "Robot Framework", "Appium", "BrowserStack", "qTest", "Postman"] },
+  { name: "DevOps & Cloud", tools: ["Azure DevOps", "GitHub Actions", "Docker", "Kubernetes"] },
+  { name: "Engineering", tools: ["Python", "TypeScript"] },
+  { name: "Security Testing", tools: ["OWASP ZAP", "Burp Suite"] },
+  { name: "Observability", tools: ["OpenTelemetry"] },
+];
 const COPYRIGHT_YEAR = "2026";
 
 function SectionLabel({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
@@ -77,7 +86,17 @@ export default function Home() {
       <section className="workflow-section" id="automation"><div className="container">
         <div className="workflow-heading"><div><SectionLabel light>END-TO-END AI QA AUTOMATION</SectionLabel><h2>From requirements to<br />automated quality —<br /><em>one intelligent workflow.</em></h2></div><div><p>Leverage AI and modern tools for fully automated testing and quality assurance, from the first idea to the final insight.</p><ArrowButton href="#contact">Let&apos;s talk automation</ArrowButton></div></div>
         <div className="workflow-steps">{steps.map(({ icon: Icon, title, detail }, index) => <div className="workflow-step" key={title}><div className="step-icon"><Icon size={25} strokeWidth={1.6} /></div><span className="step-number">0{index + 1}</span><h3>{title}<br />{detail}</h3>{index < steps.length - 1 && <ArrowRight className="step-arrow" size={18} />}</div>)}</div>
-        <div className="technologies"><Sparkles size={16} /><strong>OUR TOOLKIT</strong><span>Playwright</span><i /><span>Robot Framework</span><i /><span>Python</span><i /><span>JavaScript</span><i /><span>Azure DevOps</span><i /><span>qTest</span></div>
+        <div className="technologies">
+          <div className="technologies-title"><Sparkles size={16} /><strong>OUR TOOLKIT</strong></div>
+          <div className="toolkit-groups">
+            {toolkits.map((toolkit) => (
+              <div className="toolkit-group" key={toolkit.name}>
+                <h3>{toolkit.name}</h3>
+                <div>{toolkit.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div></section>
       <section className="section expertise-section" id="expertise"><div className="container expertise-grid">
         <div className="expertise-copy"><SectionLabel>GLOBAL EXPERTISE</SectionLabel><h2>The right expertise.<br />The right team.<br /><em>Anywhere in the world.</em></h2><p>Access experienced technology professionals and specialist consultants who feel like an extension of your team.</p><ArrowButton href="#contact">Explore global resources</ArrowButton></div>
